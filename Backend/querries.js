@@ -14,7 +14,13 @@ const Guerries = {
     findAll: (customerId) =>
       pool.query('SELECT * FROM rules WHERE customer_id = $1', [customerId]).then(r => r.rows),
   },
+  customers:{
+     findByEmail: (email) =>
+      pool.query('SELECT * FROM customers WHERE email = $1', [email])
+        .then(r => r.rows[0]),
+  },
 };
+  
 
 
 module.exports =  Guerries;
