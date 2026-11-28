@@ -1,5 +1,4 @@
-const pool = require('Db_connection');
-
+const pool = require('./Db_connection');
 const Guerries = {
   events: {
     findAll: (customerId) =>

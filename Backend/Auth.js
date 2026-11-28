@@ -1,6 +1,7 @@
 const jwt = require('jsonwebtoken');
 require('dotenv').config();
-
+const bcrypt = require('bcrypt');
+const querries = require('./querries');
 const SECRET = process.env.JWT_SECRET;
 
 
@@ -9,6 +10,7 @@ function createToken(customerId) {
 }
 
 
+  
 function requireAuth(req, res, next) {
   const header = req.headers['authorization'] || '';
   try {
@@ -19,5 +21,15 @@ function requireAuth(req, res, next) {
     res.status(401).json({ error: 'Invalid token' });
   }
 }
+async function login(email, password) {
+  const customer = await querries.customers.findByEmail(email);
+  if (!customer) return null;
 
-module.exports = { createToken, requireAuth };
+  const ok = await bcrypt.compare(password, customer.password_hash);
+  if (!ok) return null;
+
+  return { token: createToken(customer.id), name: customer.name };
+  }
+
+
+module.exports = { createToken, requireAuth, login };
