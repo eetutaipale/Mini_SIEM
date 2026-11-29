@@ -18,6 +18,17 @@ const Guerries = {
       pool.query('SELECT * FROM customers WHERE email = $1', [email])
         .then(r => r.rows[0]),
   },
+  alerts: {
+    findAll: (customerId) =>
+      pool.query('SELECT * FROM alerts WHERE customer_id = $1 ORDER BY first_seen DESC', [customerId])
+        .then(r => r.rows),
+  },
+
+  blocklist: {
+    findAll: (customerId) =>
+      pool.query('SELECT * FROM blocklist WHERE customer_id = $1', [customerId])
+        .then(r => r.rows),
+  },
 };
   
 

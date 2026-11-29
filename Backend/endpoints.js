@@ -20,4 +20,16 @@ endpoints.get('/events/:id', requireAuth, async (req, res) => {
   if (!event) return res.status(404).json({ error: 'Event not found' });
   res.json(event);
 });
+endpoints.get('/rules', requireAuth, async (req, res) => {
+  res.json(await queries.rules.findAll(req.customerId));
+});
+
+endpoints.get('/alerts', requireAuth, async (req, res) => {
+  res.json(await queries.alerts.findAll(req.customerId));
+});
+
+endpoints.get('/blocklist', requireAuth, async (req, res) => {
+  res.json(await queries.blocklist.findAll(req.customerId));
+});
+
 module.exports = endpoints;
