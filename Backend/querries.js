@@ -12,6 +12,9 @@ const Guerries = {
   rules: {
     findAll: (customerId) =>
       pool.query('SELECT * FROM rules WHERE customer_id = $1', [customerId]).then(r => r.rows),
+    setEnabled: (customerId, id, enabled) =>
+      pool.query('UPDATE rules SET enabled = $3 WHERE customer_id = $1 AND id = $2',
+        [customerId, id, enabled]),
   },
   customers:{
      findByEmail: (email) =>
@@ -20,14 +23,19 @@ const Guerries = {
   },
   alerts: {
     findAll: (customerId) =>
-      pool.query('SELECT * FROM alerts WHERE customer_id = $1 ORDER BY first_seen DESC', [customerId])
-        .then(r => r.rows),
+      pool.query('SELECT * FROM alerts WHERE customer_id = $1', [customerId]).then(r => r.rows),
+    updateStatus: (customerId, id, status) =>
+      pool.query('UPDATE alerts SET status = $3 WHERE customer_id = $1 AND id = $2',
+        [customerId, id, status]),
   },
 
   blocklist: {
     findAll: (customerId) =>
-      pool.query('SELECT * FROM blocklist WHERE customer_id = $1', [customerId])
-        .then(r => r.rows),
+      pool.query('SELECT * FROM blocklist WHERE customer_id = $1', [customerId]).then(r => r.rows),
+    add: (customerId, ip) =>
+      pool.query('INSERT INTO blocklist (customer_id, ip_address) VALUES ($1, $2)', [customerId, ip]),
+    remove: (customerId, id) =>
+      pool.query('DELETE FROM blocklist WHERE customer_id = $1 AND id = $2', [customerId, id]),
   },
 };
   

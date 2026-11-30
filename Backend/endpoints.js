@@ -31,5 +31,24 @@ endpoints.get('/alerts', requireAuth, async (req, res) => {
 endpoints.get('/blocklist', requireAuth, async (req, res) => {
   res.json(await queries.blocklist.findAll(req.customerId));
 });
+endpoints.patch('/rules/:id', requireAuth, async (req, res) => {
+  await queries.rules.setEnabled(req.customerId, req.params.id, req.body.enabled);
+  res.json({ message: 'Rule updated' });
+});
+
+endpoints.patch('/alerts/:id', requireAuth, async (req, res) => {
+  await queries.alerts.updateStatus(req.customerId, req.params.id, req.body.status);
+  res.json({ message: 'Alert updated' });
+});
+
+endpoints.post('/blocklist', requireAuth, async (req, res) => {
+  await queries.blocklist.add(req.customerId, req.body.ip_address);
+  res.json({ message: 'IP blocked' });
+});
+
+endpoints.delete('/blocklist/:id', requireAuth, async (req, res) => {
+  await queries.blocklist.remove(req.customerId, req.params.id);
+  res.json({ message: 'IP unblocked' });
+});
 
 module.exports = endpoints;
