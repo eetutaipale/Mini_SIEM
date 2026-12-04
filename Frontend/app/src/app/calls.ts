@@ -2,10 +2,10 @@ import { Injectable } from '@angular/core';
 import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { tap } from 'rxjs';
 
-const API = 'http://localhost:3000/api/v1';
+const API = 'http://localhost:3000/test';
 
 @Injectable({ providedIn: 'root' })
-export class ApiService {
+export class APIs {
 
   constructor(private http: HttpClient) {}
 
@@ -61,5 +61,10 @@ export class ApiService {
 
   unblockIp(id: number) {
     return this.http.delete(API + '/blocklist/' + id, this.options());
+  
+  }
+  register(email: string, password: string) {
+    return this.http.post<{ token: string }>(API + '/register', { email, password })
+      .pipe(tap(res => localStorage.setItem('token', res.token)));
   }
 }

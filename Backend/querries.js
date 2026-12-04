@@ -16,10 +16,13 @@ const Guerries = {
       pool.query('UPDATE rules SET enabled = $3 WHERE customer_id = $1 AND id = $2',
         [customerId, id, enabled]),
   },
-  customers:{
-     findByEmail: (email) =>
+  customers: {
+    findByEmail: (email) =>
       pool.query('SELECT * FROM customers WHERE email = $1', [email])
         .then(r => r.rows[0]),
+    create: (email, passwordHash, name) =>
+      pool.query('INSERT INTO customers (email, password_hash, name) VALUES ($1, $2, $3) RETURNING id',
+        [email, passwordHash, name]).then(r => r.rows[0]),
   },
   alerts: {
     findAll: (customerId) =>

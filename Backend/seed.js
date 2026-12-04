@@ -51,12 +51,17 @@ async function seed() {
         [id, attacker]
       );
     }
+    // find this customer's brute_force rule so the alert can point to it
+    const rule = await pool.query(
+      "SELECT id FROM rules WHERE customer_id = $1 AND name = 'brute_force'",
+      [id]
+    );
 
     // add one alert for that attack
     await pool.query(
-      `INSERT INTO alerts (customer_id, source_ip, severity, status, summary, first_seen, last_seen)
-       VALUES ($1, $2, 'high', 'open', 'Repeated failed logins from one address', NOW(), NOW())`,
-      [id, attacker]
+      `INSERT INTO alerts (customer_id, rule_id, source_ip, severity, status, summary, first_seen, last_seen)
+       VALUES ($1, $2, $3, 'high', 'open', 'Repeated failed logins from one address', NOW(), NOW())`,
+      [id, rule.rows[0].id, attacker]
     );
 
     console.log(`Added ${c.name}`);

@@ -1,6 +1,6 @@
 const express = require('express');
 const endpoints = express.Router();
-const { requireAuth, login } = require('./Auth');
+const { requireAuth, login, register } = require('./Auth');
 const queries = require('./querries');
 
 endpoints.post('/login', async (req, res) => {
@@ -8,6 +8,11 @@ endpoints.post('/login', async (req, res) => {
 
   if (!result) return res.status(401).json({ error: 'Invalid email or password' });
   res.json(result); 
+});
+endpoints.post('/register', async (req, res) => {
+  const result = await register(req.body.email, req.body.password, req.body.name);
+  if (!result) return res.status(400).json({ error: 'Email already in use' });
+  res.status(201).json(result);
 });
 
 endpoints.get('/events', requireAuth, async (req, res) => {

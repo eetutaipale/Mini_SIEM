@@ -34,6 +34,7 @@ CREATE TABLE alerts (
     source_ip   TEXT,
     severity    TEXT,
     status      TEXT NOT NULL DEFAULT 'open',
+    rule_id     INTEGER REFERENCES rules(id),
     summary     TEXT,
     first_seen  TIMESTAMP NOT NULL,
     last_seen   TIMESTAMP NOT NULL

@@ -30,6 +30,15 @@ async function login(email, password) {
 
   return { token: createToken(customer.id), name: customer.name };
   }
+async function register(email, password, name) {
+  const existing = await querries.customers.findByEmail(email);
+  if (existing) return null;
 
 
-module.exports = { createToken, requireAuth, login };
+  const hash = await bcrypt.hash(password, 10);
+  const customer = await querries.customers.create(email, hash, name);
+
+  return { token: createToken(customer.id), name: name };
+}
+
+module.exports = { createToken, requireAuth, login, register };
