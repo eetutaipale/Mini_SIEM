@@ -2,7 +2,7 @@ import { Injectable } from '@angular/core';
 import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { tap } from 'rxjs';
 
-const API = 'http://localhost:3000/test';
+const API = 'http://localhost:3000/api';
 
 @Injectable({ providedIn: 'root' })
 export class APIs {

@@ -1,11 +1,11 @@
 import { Component } from '@angular/core';
 import { APIs } from './calls';
-import { LoginComponent } from './login';
-
+import { Login } from './login';
+import { Dashboard } from './dashboard';
 @Component({
   selector: 'app-root',
   standalone: true,
-  imports: [LoginComponent],
+  imports: [Login, Dashboard],
   template: `
     @if (api.isLoggedIn()) {
       <app-dashboard />

@@ -21,7 +21,7 @@ import { APIs } from './calls';
     .error { color: red; }
   `
 })
-export class LoginComponent {
+export class Login {
   error = '';
 
   constructor(private api: APIs) {}

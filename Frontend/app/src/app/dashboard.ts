@@ -5,31 +5,84 @@ import { APIs } from './calls';
   selector: 'app-dashboard',
   standalone: true,
   template: `
-    <div class="login">
-      <h2>Mini-SIEM login</h2>
-      <input #email placeholder="Email">
-      <input #password type="password" placeholder="Password">
-      <button (click)="submit(email.value, password.value)">Log in</button>
-      <button (click)="register(email.value, password.value)">Register</button>
-      <p class="error">{{ error }}</p>
+    <div class="page">
+      <h2>Mini-SIEM dashboard</h2>
+      <button (click)="logout()">Log out</button>
+
+      <h3>Alerts</h3>
+      <table>
+        <tr><th>Severity</th><th>Source IP</th><th>Summary</th><th>Status</th><th></th></tr>
+        @for (a of alerts; track a.id) {
+          <tr>
+            <td>{{ a.severity }}</td>
+            <td>{{ a.source_ip }}</td>
+            <td>{{ a.summary }}</td>
+            <td>{{ a.status }}</td>
+            <td>
+              <button (click)="setStatus(a, 'acknowledged')">Ack</button>
+              <button (click)="setStatus(a, 'closed')">Close</button>
+            </td>
+          </tr>
+        }
+      </table>
+
+      <h3>Rules</h3>
+      <table>
+        <tr><th>Name</th><th>Severity</th><th>Enabled</th><th></th></tr>
+        @for (r of rules; track r.id) {
+          <tr>
+            <td>{{ r.name }}</td>
+            <td>{{ r.severity }}</td>
+            <td>{{ r.enabled ? 'yes' : 'no' }}</td>
+            <td><button (click)="toggleRule(r)">{{ r.enabled ? 'Disable' : 'Enable' }}</button></td>
+          </tr>
+        }
+      </table>
+
+      <h3>Blocked IPs</h3>
+      <input #ip placeholder="e.g. 203.0.113.7">
+      <button (click)="addIp(ip.value)">Block</button>
+      <table>
+        <tr><th>IP address</th><th></th></tr>
+        @for (b of blocklist; track b.id) {
+          <tr>
+            <td>{{ b.ip_address }}</td>
+            <td><button (click)="removeIp(b.id)">Unblock</button></td>
+          </tr>
+        }
+      </table>
+
+      <h3>Events</h3>
+      <table>
+        <tr><th>Time</th><th>Source IP</th><th>Path</th><th>Status</th><th>Type</th></tr>
+        @for (e of events; track e.id) {
+          <tr>
+            <td>{{ e.occurred_at }}</td>
+            <td>{{ e.source_ip }}</td>
+            <td>{{ e.path }}</td>
+            <td>{{ e.status_code }}</td>
+            <td>{{ e.event_type }}</td>
+          </tr>
+        }
+      </table>
     </div>
   `,
   styles: `
-    .login { width: 300px; margin: 80px auto; text-align: center; }
-    input { display: block; width: 100%; margin: 8px 0; padding: 8px; }
-    button { margin: 4px; }
-    .error { color: red; }
+    .page { width: 900px; margin: 20px auto; }
+    table { width: 100%; border-collapse: collapse; margin-bottom: 20px; }
+    th, td { text-align: left; padding: 4px; border-bottom: 1px solid #ddd; }
   `
 })
-export class DashboardComponent {
+export class Dashboard {
   events: any[] = [];
   alerts: any[] = [];
   rules: any[] = [];
   blocklist: any[] = [];
 
-  constructor(private api: APIs) {}
+  constructor(private api: APIs) {
+  }
 
-  Call_load_all() {
+  ngOnInit() {
     this.loadAll();
   }
 
