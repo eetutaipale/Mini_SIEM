@@ -29,7 +29,7 @@ async function login(email, password) {
   const ok = await bcrypt.compare(password, customer.password_hash);
   if (!ok) return null;
 
-  return { token: createToken(customer.id), name: customer.name };
+  return { token: createToken(customer.id) };
   }
 async function register(email, password) {
   const existing = await querries.customers.findByEmail(email);
