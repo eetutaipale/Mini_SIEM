@@ -54,11 +54,12 @@ import { APIs } from './calls';
 
       <h3>Events</h3>
       <table>
-        <tr><th>Time</th><th>Source IP</th><th>Path</th><th>Status</th><th>Type</th></tr>
+         <tr><th>Time</th><th>Source IP</th><th>Method</th><th>Path</th><th>Status</th><th>Type</th></tr>
         @for (e of events; track e.id) {
           <tr>
             <td>{{ e.occurred_at }}</td>
             <td>{{ e.source_ip }}</td>
+            <td>{{ e.method }}</td>
             <td>{{ e.path }}</td>
             <td>{{ e.status_code }}</td>
             <td>{{ e.event_type }}</td>

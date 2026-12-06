@@ -8,29 +8,29 @@ const API = 'http://localhost:3000/api';
 export class APIs {
 
   constructor(private http: HttpClient) {}
-
+  // Many simple functions where we get stuff from the server and or change them
   getToken() {
     return localStorage.getItem('token');
   }
-
+  // Checks if logged in, used in app component to check when we can change the page
   isLoggedIn() {
     return this.getToken() != null;
   }
-
+  // logout call, removes local storage item "token"
   logout() {
     localStorage.removeItem('token');
   }
-
+  // used with every reguest to the server except log in to set the headers to the token for the session
   options() {
     const headers = new HttpHeaders({ Authorization: 'Bearer ' + this.getToken() });
     return { headers: headers };
   }
-
+  // login call reguest token for specific credentials
   login(email: string, password: string) {
     return this.http.post<{ token: string }>(API + '/login', { email, password })
       .pipe(tap(res => localStorage.setItem('token', res.token)));
   }
-
+  //
   getEvents() {
     return this.http.get<any[]>(API + '/events', this.options());
   }
@@ -63,6 +63,7 @@ export class APIs {
     return this.http.delete(API + '/blocklist/' + id, this.options());
   
   }
+  // register call
   register(email: string, password: string) {
     return this.http.post<{ token: string }>(API + '/register', { email, password })
       .pipe(tap(res => localStorage.setItem('token', res.token)));

@@ -2,11 +2,8 @@ const pool = require('./Db_connection');
 const Guerries = {
   events: {
     findAll: (customerId) =>
-      pool.query('SELECT * FROM events WHERE customer_id = $1 ORDER BY id DESC', [customerId])
-        .then(r => r.rows),
-    findById: (customerId, id) =>
-      pool.query('SELECT * FROM events WHERE customer_id = $1 AND id = $2', [customerId, id])
-        .then(r => r.rows[0]),
+      pool.query('SELECT * FROM events WHERE customer_id = $1 ORDER BY occurred_at DESC', [customerId])
+        .then(r => r.rows)
   },
 
   rules: {
@@ -20,9 +17,9 @@ const Guerries = {
     findByEmail: (email) =>
       pool.query('SELECT * FROM customers WHERE email = $1', [email])
         .then(r => r.rows[0]),
-    create: (email, passwordHash, name) =>
-      pool.query('INSERT INTO customers (email, password_hash, name) VALUES ($1, $2, $3) RETURNING id',
-        [email, passwordHash, name]).then(r => r.rows[0]),
+    create: (email, passwordHash) =>
+      pool.query('INSERT INTO customers (email, password_hash) VALUES ($1, $2) RETURNING id',
+        [email, passwordHash]).then(r => r.rows[0]),
   },
   alerts: {
     findAll: (customerId) =>

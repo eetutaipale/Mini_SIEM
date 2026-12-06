@@ -10,7 +10,7 @@ endpoints.post('/login', async (req, res) => {
   res.json(result); 
 });
 endpoints.post('/register', async (req, res) => {
-  const result = await register(req.body.email, req.body.password, req.body.name);
+  const result = await register(req.body.email, req.body.password);
   if (!result) return res.status(400).json({ error: 'Email already in use' });
   res.status(201).json(result);
 });
@@ -20,11 +20,6 @@ endpoints.get('/events', requireAuth, async (req, res) => {
 });
 
 
-endpoints.get('/events/:id', requireAuth, async (req, res) => {
-  const event = await queries.events.findById(req.customerId, req.params.id);
-  if (!event) return res.status(404).json({ error: 'Event not found' });
-  res.json(event);
-});
 endpoints.get('/rules', requireAuth, async (req, res) => {
   res.json(await queries.rules.findAll(req.customerId));
 });

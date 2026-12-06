@@ -1,9 +1,7 @@
 CREATE TABLE customers (
     id            SERIAL PRIMARY KEY,
     email         TEXT UNIQUE NOT NULL,
-    password_hash TEXT NOT NULL,
-    name          TEXT,
-    created_at    TIMESTAMP DEFAULT NOW()
+    password_hash TEXT NOT NULL
 );
 
 CREATE TABLE events (
@@ -43,6 +41,5 @@ CREATE TABLE alerts (
 CREATE TABLE blocklist (
     id          SERIAL PRIMARY KEY,
     customer_id INTEGER NOT NULL REFERENCES customers(id),
-    ip_address  TEXT NOT NULL,
-    added_at    TIMESTAMP DEFAULT NOW()
+    ip_address  TEXT NOT NULL
 );
