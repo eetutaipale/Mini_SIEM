@@ -26,10 +26,10 @@ async function seed() {
 
     // give them the three detection rules
     await pool.query(
-      `INSERT INTO rules (customer_id, name, threshold, window_seconds, severity)
-       VALUES ($1,'brute_force',10,60,'high'),
-              ($1,'path_scan',15,60,'medium'),
-              ($1,'request_flood',100,10,'medium')`,
+      `INSERT INTO rules (customer_id, name, severity)
+       VALUES ($1,'brute_force','high'),
+              ($1,'path_scan','medium'),
+              ($1,'request_flood','medium')`,
       [id]
     );
 

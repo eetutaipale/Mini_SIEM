@@ -20,8 +20,6 @@ CREATE TABLE rules (
     id             SERIAL PRIMARY KEY,
     customer_id    INTEGER NOT NULL REFERENCES customers(id),
     name           TEXT NOT NULL,
-    threshold      INTEGER NOT NULL,
-    window_seconds INTEGER NOT NULL,
     severity       TEXT,
     enabled        BOOLEAN NOT NULL DEFAULT true
 );
