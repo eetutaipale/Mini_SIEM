@@ -2,7 +2,9 @@ import { Injectable } from '@angular/core';
 import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { tap } from 'rxjs';
 
-const API = 'http://localhost:3000/api';
+const API = location.hostname === 'localhost'
+  ? 'http://localhost:3000/api'
+  : 'https://mini-siem-backend.vercel.app/api';
 
 @Injectable({ providedIn: 'root' })
 export class APIs {
