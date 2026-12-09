@@ -4,7 +4,7 @@ import { tap } from 'rxjs';
 
 const API = location.hostname === 'localhost'
   ? 'http://localhost:3000/api'
-  : 'https://mini-siem-backend.vercel.app/api';
+  : 'https://mini-siem.vercel.app/api';
 
 @Injectable({ providedIn: 'root' })
 export class APIs {
