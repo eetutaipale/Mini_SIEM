@@ -31,10 +31,10 @@ async function login(email, password) {
 
   return { token: createToken(customer.id) };
   }
+  
 async function register(email, password) {
   const existing = await querries.customers.findByEmail(email);
   if (existing) return null;
-
 
   const hash = await bcrypt.hash(password, 10);
   const customer = await querries.customers.create(email, hash);

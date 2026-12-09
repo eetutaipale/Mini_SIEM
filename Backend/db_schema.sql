@@ -31,9 +31,7 @@ CREATE TABLE alerts (
     severity    TEXT,
     status      TEXT NOT NULL DEFAULT 'open',
     rule_id     INTEGER REFERENCES rules(id),
-    summary     TEXT,
-    first_seen  TIMESTAMP NOT NULL,
-    last_seen   TIMESTAMP NOT NULL
+    summary     TEXT
 );
 
 CREATE TABLE blocklist (

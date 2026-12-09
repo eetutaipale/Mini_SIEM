@@ -59,8 +59,8 @@ async function seed() {
 
     // add one alert for that attack
     await pool.query(
-      `INSERT INTO alerts (customer_id, rule_id, source_ip, severity, status, summary, first_seen, last_seen)
-       VALUES ($1, $2, $3, 'high', 'open', 'Repeated failed logins from one address', NOW(), NOW())`,
+      `INSERT INTO alerts (customer_id, rule_id, source_ip, severity, status, summary)
+       VALUES ($1, $2, $3, 'high', 'open', 'Repeated failed logins from one address')`,
       [id, rule.rows[0].id, attacker]
     );
 
